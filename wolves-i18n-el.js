@@ -364,5 +364,19 @@ window.WOLF_I18N.el = {
   "Grey Wolf": "Γκρι λύκος",
   "Black Wolf": "Μαύρος λύκος",
   "Stolen!": "Κλάφτηκε!",
-  "Woof!": "Γαύ!"
+  "Woof!": "Γαύ!",
+
+  /* ---------- game start screen / ranking + new captions (round 4) ---------- */
+  "Arctic wolf cub": "Σκυλάκι αρκτικού λύκου",
+  "Black wolf cub": "Σκυλάκι μαύρου λύκου",
+  "Start game": "Έναρξη παιχνιδιού",
+  "Game over!": "Τέλος παιχνιδιού!",
+  "You finished last — the pack outgrew you.": "Τελείωσες τελευταίος — η αγέλη μεγάλωσε πάνω σου.",
+  "Feed your cub and outscore the pack — every 15 seconds the wolf in last place is eliminated!": "Ταΐστε το σκυλάκι σας και ξεπεράστε την αγέλη — κάθε 15 δευτερόλεπτα ο λύκος στην τελευταία θέση αποκλείεται!",
+  "You": "Εσύ",
+  "Eliminated!": "Αποκλείστηκε!",
+  "Winner!": "Νικητής!",
+  "Pack ranking": "Κατάταξη αγέλης",
+  "Elimination in": "Αποκλεισμός σε",
+  "Drag to spin · tap a marker or a wolf dot": "Σύρετε για να γυρίσετε · πατήστε μια σημάδια ή μια τελεία λύκου"
 };

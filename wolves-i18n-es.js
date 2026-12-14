@@ -396,5 +396,19 @@ window.WOLF_I18N.es = {
   "Grey Wolf": "Lobo gris",
   "Black Wolf": "Lobo negro",
   "Stolen!": "¡Robado!",
-  "Woof!": "¡Guau!"
+  "Woof!": "¡Guau!",
+
+  /* ---------- START SCREEN / ELIMINATION RANKING / NEW CAPTIONS ---------- */
+  "Arctic wolf cub": "Cachorro de lobo ártico",
+  "Black wolf cub": "Cachorro de lobo negro",
+  "Start game": "Empezar partida",
+  "Game over!": "¡Fin del juego!",
+  "You finished last — the pack outgrew you.": "Has quedado en último lugar — la manada te ha superado.",
+  "Feed your cub and outscore the pack — every 15 seconds the wolf in last place is eliminated!": "Alimenta a tu cachorro y supera a la manada — cada 15 segundos el lobo en último lugar queda eliminado.",
+  "You": "Tú",
+  "Eliminated!": "¡Eliminado!",
+  "Winner!": "¡Ganador!",
+  "Pack ranking": "Clasificación de la manada",
+  "Elimination in": "Eliminación en",
+  "Drag to spin · tap a marker or a wolf dot": "Arrastra para girar · toca un marcador o un punto de lobo"
 };
