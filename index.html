@@ -2081,7 +2081,7 @@ const HABITATS = [
 ];
 const glc = document.getElementById('globeCanvas');
 const gg = glc.getContext('2d');
-let glW = 600, glH = 470, glDPR = 1, spin = 1.1, dragging = false, dragX = 0, dragMoved = 0;
+let glW = 600, glH = 470, glDPR = 1, spin = 1.1, pitch = 0, dragging = false, dragX = 0, dragY = 0, dragMoved = 0;
 let selectedHab = null, gStars = [], weather = [], glLast = 0, glTime = 0;
 const TILT = 0.41;
 
@@ -2112,8 +2112,11 @@ function biomeColor(lat, lon){
 function rotPos(lat, lon){
   const la = lat*Math.PI/180, lo = lon*Math.PI/180 + spin;
   const x = Math.cos(la)*Math.cos(lo), y = Math.sin(la), z = Math.cos(la)*Math.sin(lo);
+  /* user pitch around X, then the decorative axis lean around Z */
+  const cp = Math.cos(pitch), sp = Math.sin(pitch);
+  const y1 = y*cp - z*sp, z1 = y*sp + z*cp;
   const ct = Math.cos(TILT), st = Math.sin(TILT);
-  return { x: x*ct - y*st, y: x*st + y*ct, z: z };
+  return { x: x*ct - y1*st, y: x*st + y1*ct, z: z1 };
 }
 function hexShade(hex, f){
   const c = hx(hex);
@@ -2299,6 +2302,7 @@ function drawSurface(R, cx, cy){
   const d = eimgd.data;
   const half = size/2, RS = R*S;
   const ct = Math.cos(TILT), st = Math.sin(TILT);
+  const cp = Math.cos(pitch), sp = Math.sin(pitch);
   const Lx = -0.45, Ly = 0.5, Lz = 0.74;
   for(let py=0; py<size; py++){
     const ny = (half - py - 0.5)/RS;
@@ -2308,10 +2312,13 @@ function drawSurface(R, cx, cy){
       const r2 = nx*nx + ny*ny;
       if(r2 > 1){ d[i+3] = 0; continue; }
       const nz = Math.sqrt(1 - r2);
-      const vx = nx*ct + ny*st;
-      const vy = -nx*st + ny*ct;
+      /* inverse of: p = Rz(TILT) * Rx(pitch) * spherePoint */
+      const wx = nx*ct + ny*st, wy = -nx*st + ny*ct, wz = nz;
+      const vx = wx;
+      const vy = wy*cp + wz*sp;
+      const vz = -wy*sp + wz*cp;
       const lat = Math.asin(vy);
-      let u = (Math.atan2(nz, vx) - spin + Math.PI) / (2*Math.PI);
+      let u = (Math.atan2(vz, vx) - spin + Math.PI) / (2*Math.PI);
       u -= Math.floor(u);
       const vv = 0.5 - lat/Math.PI;
       const si = ((Math.min(earthH-1, (vv*earthH)|0))*earthW + Math.min(earthW-1, (u*earthW)|0))*4;
@@ -2429,14 +2436,19 @@ glc.addEventListener('pointermove', e=>{
   glc.style.cursor = hover ? 'pointer' : 'grab';
 });
 glc.addEventListener('pointerdown', e=>{
-  dragging = true; dragX = e.clientX; dragMoved = 0;
+  dragging = true; dragX = e.clientX; dragY = e.clientY; dragMoved = 0;
   try{ glc.setPointerCapture(e.pointerId); }catch(err){}
 });
 glc.addEventListener('pointermove', e=>{
   if(!dragging) return;
   const dx = e.clientX - dragX;
-  dragX = e.clientX; dragMoved += Math.abs(dx);
+  const dy = e.clientY - dragY;
+  dragX = e.clientX; dragY = e.clientY;
+  dragMoved += Math.abs(dx) + Math.abs(dy);
   spin += dx*0.008;
+  pitch += dy*0.008;            /* full 360° — drag up/down to tumble the globe */
+  if(pitch > Math.PI) pitch -= Math.PI*2;
+  if(pitch < -Math.PI) pitch += Math.PI*2;
 });
 glc.addEventListener('pointerup', e=>{
   dragging = false;
