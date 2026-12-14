@@ -1867,16 +1867,16 @@ const PLAYLIST = [
   { src:'music/the-millionaire-waltz.mp3',  title:'The Millionaire Waltz',       artist:'Queen' },
   { src:'music/wasted-years.mp3',           title:'Wasted Years',                artist:'Iron Maiden' },
   { src:'music/take-no-prisoners.mp3',      title:'Take No Prisoners',           artist:'Megadeth' },
-  { src:'music/black-diamond.mp3',          title:'Black Diamond',               artist:'Kiss' },
+  { src:'music/black-diamond.mp3',          title:'Black Diamond',               artist:'Stratovarius' },
   { src:'music/poison-heart.mp3',           title:'Poison Heart',                artist:'Ramones' },
   { src:'music/dig-up-her-bones.mp3',       title:'Dig Up Her Bones',            artist:'Misfits' },
-  { src:'music/strength-to-endure.mp3',     title:'Strength to Endure',          artist:'Misfits' },
+  { src:'music/strength-to-endure.mp3',     title:'Strength to Endure',          artist:'Ramones' },
   { src:'music/planet-caravan.mp3',         title:'Planet Caravan',              artist:'Pantera' },
   { src:'music/cemetery-gates.mp3',         title:'Cemetery Gates',              artist:'Pantera' },
   { src:'music/plush.mp3',                  title:'Plush',                       artist:'Stone Temple Pilots' },
   { src:'music/wrapped-around-your-finger.mp3', title:'Wrapped Around Your Finger', artist:'The Police' },
-  { src:'music/hollow.mp3',                 title:'Hollow',                      artist:'Alice In Chains' },
-  { src:'music/man-on-the-silver-mountain.mp3', title:'Man on the Silver Mountain', artist:'Dio' },
+  { src:'music/hollow.mp3',                 title:'Hollow',                      artist:'Pantera' },
+  { src:'music/man-on-the-silver-mountain.mp3', title:'Man on the Silver Mountain', artist:'Rainbow' },
   { src:'music/n-i-b.mp3',                  title:'N.I.B.',                      artist:'Black Sabbath' },
   { src:'music/children-of-the-grave.mp3',  title:'Children of the Grave',       artist:'Black Sabbath' },
   { src:'music/dont-fear-the-reaper.mp3',   title:"(Don't Fear) The Reaper",     artist:'Blue Öyster Cult' },
@@ -1994,10 +1994,15 @@ function drawFlag(dt){
   fctx.fillStyle = 'rgba(13,94,175,.35)';
   fctx.fillRect(0, 0, W, H);
   fctx.globalAlpha = .58;
+  const bw = H/(5 + 4*0.55);   /* thicker blue bands */
+  const ww = bw*0.55;          /* thinner white lines for a cleaner look */
+  let yy = 0;
   for(let i=0;i<9;i++){
-    const baseY = i*stripe;
+    const baseY = yy;
+    const th = (i%2===0) ? bw : ww;
+    yy += th;
     const amp = .8 + beat*6.5*(0.4 + 0.6*Math.abs(Math.sin(flagT*3.2 + i*0.9)));
-    const thick = stripe*(1 + beat*0.2*Math.sin(flagT*10 + i*1.6));
+    const thick = th*(1 + beat*0.2*Math.sin(flagT*10 + i*1.6));
     fctx.fillStyle = (i%2===0) ? '#1a7bd6' : '#ffffff';
     fctx.beginPath();
     const seg = 16;
@@ -2013,12 +2018,12 @@ function drawFlag(dt){
     }
     fctx.closePath(); fctx.fill();
   }
-  /* canton with the Greek cross — it pulses softly on the beat */
-  const cs = stripe*5;
+  /* canton with the Greek cross — sized to the new stripe grid, pulses on the beat */
+  const cs = bw*3 + ww*2;
   fctx.globalAlpha = .62;
   fctx.fillStyle = '#1a7bd6';
   fctx.fillRect(-2, -2, cs+4, cs+4);
-  const barT = stripe;
+  const barT = bw*0.8;
   const armL = cs*0.74*(1 + beat*0.05);
   fctx.fillStyle = '#ffffff';
   fctx.fillRect(cs/2 - barT/2, cs/2 - armL/2, barT, armL);
@@ -2054,25 +2059,25 @@ requestAnimationFrame(flagLoop);
 const HABITATS = [
   { id:'arctic', name:'Arctic Tundra', lat:72, lon:-40, climate:'Polar', temp:'−40 to 4 °C', fx:'snow',
     desc:'Treeless ice plains where wolves follow muskox and caribou across frozen ground and pack ice. Winter nights last for months.',
-    wolves:['albus','arctos','manningi'] },
+    wolves:['albus','arctos','manningi','beringian'] },
   { id:'taiga', name:'Boreal Forest', lat:60, lon:95, climate:'Subarctic', temp:'−35 to 18 °C', fx:'snow',
     desc:'The largest land biome on Earth — a belt of spruce and larch where moose and deer feed and wolf packs roam hundreds of kilometres.',
-    wolves:['lupus','mackenzii','pambasileus','hudsonicus'] },
+    wolves:['lupus','mackenzii','pambasileus','occidentalis','hudsonicus','labradorius','ligoni','columbianus','cave','armbrusteri','mosbach','edwardii'] },
   { id:'steppe', name:'Eurasian Steppe', lat:48, lon:55, climate:'Continental', temp:'−30 to 30 °C', fx:'wind',
     desc:'Endless grassland of searing summers and brutal winters — the classic landscape of the Eurasian wolf and its great migrations.',
-    wolves:['lupus'] },
+    wolves:['nubilus','procolor','etruscus','xenocyon','borophagus'] },
   { id:'rockies', name:'Rocky Mountains', lat:45, lon:-114, climate:'Alpine', temp:'−25 to 22 °C', fx:'clear',
     desc:'High peaks and deep valleys where wolves hunt elk through snow — and where they were famously brought back from extinction.',
-    wolves:['irremotus','shirensis','nubilus'] },
+    wolves:['irremotus','shirensis','baileyi','callipes','dire','hesperocyon'] },
   { id:'ethiopia', name:'Ethiopian Highlands', lat:9, lon:39, climate:'Highland', temp:'5 to 25 °C', fx:'sun',
     desc:'Afro-alpine meadows above 3,000 metres, home of the rarest wolf on Earth, hunting giant mole-rats in the heather.',
     wolves:['simensis'] },
   { id:'outback', name:'Australian Outback', lat:-25, lon:134, climate:'Arid', temp:'5 to 45 °C', fx:'heat',
     desc:'Red sand, spinifex and searing heat — the dingo arrived by sea thousands of years ago and rules this continent alone.',
-    wolves:['dingo'] },
+    wolves:['dingo','peninsularis'] },
   { id:'south', name:'Southeast Forests', lat:34, lon:-79, climate:'Subtropical', temp:'−5 to 34 °C', fx:'rain',
     desc:'Pine flatwoods and swamps of the American south — last refuge of the red wolf and final home of the vanished Florida wolf.',
-    wolves:['rufus','lycaon','floridanus'] }
+    wolves:['rufus','lycaon','floridanus','texanred','falkland'] }
 ];
 const glc = document.getElementById('globeCanvas');
 const gg = glc.getContext('2d');
